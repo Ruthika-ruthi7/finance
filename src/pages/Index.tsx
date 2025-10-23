@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Users, DollarSign, Wallet, TrendingUp, ShoppingCart, Wrench } from "lucide-react";
+import { Home, Users, DollarSign, Wallet, TrendingUp, ShoppingCart, Wrench, Bot } from "lucide-react";
 import Dashboard from "./Dashboard";
 import StudentFees from "./StudentFees";
 import StaffPayroll from "./StaffPayroll";
@@ -8,6 +8,7 @@ import BudgetAllocation from "./BudgetAllocation";
 import Expenses from "./Expenses";
 import Vendors from "./Vendors";
 import Maintenance from "./Maintenance";
+import AIAssistant from "./AIAssistant";
 
 const Index = () => {
   const location = useLocation();
@@ -21,6 +22,7 @@ const Index = () => {
     { name: "Expenses", icon: TrendingUp, id: "expenses" },
     { name: "Vendors", icon: ShoppingCart, id: "vendors" },
     { name: "Maintenance", icon: Wrench, id: "maintenance" },
+    { name: "AI Assistant", icon: Bot, id: "ai-assistant" },
   ];
 
   const renderPage = () => {
@@ -39,6 +41,8 @@ const Index = () => {
         return <Vendors />;
       case "maintenance":
         return <Maintenance />;
+      case "ai-assistant":
+        return <AIAssistant />;
       default:
         return <Dashboard />;
     }
