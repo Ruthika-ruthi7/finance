@@ -81,83 +81,94 @@ const AIAssistant = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-12rem)] flex flex-col">
-      <Card className="flex-1 flex flex-col p-6">
-        <div className="mb-4">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Bot className="h-6 w-6 text-blue-600" />
-            AI Finance Assistant
-          </h2>
-          <p className="text-sm text-gray-600 mt-1">
-            Ask me anything about your college finances
+    <div className="flex flex-col h-[calc(100vh-8rem)] bg-background">
+      {/* Header */}
+      <div className="border-b border-border bg-card px-4 py-3">
+        <h2 className="text-lg font-semibold flex items-center gap-2">
+          <Bot className="h-5 w-5 text-primary" />
+          Finance AI Assistant
+        </h2>
+      </div>
+
+      {/* Messages Area */}
+      <ScrollArea className="flex-1" ref={scrollAreaRef}>
+        <div className="max-w-3xl mx-auto py-8 px-4">
+          {messages.map((message, index) => (
+            <div
+              key={index}
+              className={`mb-8 ${
+                message.role === "user" ? "bg-muted/30" : ""
+              }`}
+            >
+              <div className="max-w-3xl mx-auto px-4 py-6 flex gap-4">
+                <div className="flex-shrink-0">
+                  {message.role === "assistant" ? (
+                    <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center">
+                      <Bot className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                  ) : (
+                    <div className="w-8 h-8 rounded-sm bg-muted flex items-center justify-center">
+                      <User className="h-5 w-5 text-foreground" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 pt-1">
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap text-foreground">
+                    {message.content}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+          {isLoading && (
+            <div className="mb-8">
+              <div className="max-w-3xl mx-auto px-4 py-6 flex gap-4">
+                <div className="flex-shrink-0">
+                  <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center">
+                    <Bot className="h-5 w-5 text-primary-foreground" />
+                  </div>
+                </div>
+                <div className="flex-1 pt-1">
+                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </ScrollArea>
+
+      {/* Input Area */}
+      <div className="border-t border-border bg-background px-4 py-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex gap-2 items-end">
+            <div className="flex-1 relative">
+              <Input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Message Finance AI Assistant..."
+                disabled={isLoading}
+                className="pr-12 resize-none min-h-[44px]"
+              />
+              <Button
+                onClick={sendMessage}
+                disabled={isLoading || !input.trim()}
+                size="icon"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground mt-2 text-center">
+            AI can make mistakes. Verify important information.
           </p>
         </div>
-
-        <ScrollArea className="flex-1 pr-4 mb-4" ref={scrollAreaRef}>
-          <div className="space-y-4">
-            {messages.map((message, index) => (
-              <div
-                key={index}
-                className={`flex gap-3 ${
-                  message.role === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
-                {message.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    <Bot className="h-5 w-5 text-blue-600" />
-                  </div>
-                )}
-                <div
-                  className={`max-w-[80%] rounded-lg px-4 py-3 ${
-                    message.role === "user"
-                      ? "bg-blue-600 text-white"
-                      : "bg-gray-100 text-gray-900"
-                  }`}
-                >
-                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                </div>
-                {message.role === "user" && (
-                  <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-                    <User className="h-5 w-5 text-gray-600" />
-                  </div>
-                )}
-              </div>
-            ))}
-            {isLoading && (
-              <div className="flex gap-3 justify-start">
-                <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                  <Bot className="h-5 w-5 text-blue-600" />
-                </div>
-                <div className="bg-gray-100 rounded-lg px-4 py-3">
-                  <Loader2 className="h-5 w-5 animate-spin text-gray-600" />
-                </div>
-              </div>
-            )}
-          </div>
-        </ScrollArea>
-
-        <div className="flex gap-2">
-          <Input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Ask about fees, payroll, budgets, expenses..."
-            disabled={isLoading}
-            className="flex-1"
-          />
-          <Button onClick={sendMessage} disabled={isLoading || !input.trim()}>
-            {isLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-4 w-4" />
-            )}
-          </Button>
-        </div>
-
-        <p className="text-xs text-gray-500 mt-2 text-center">
-          Ask questions like: "How many students have pending fees?" or "What's the total payroll cost?"
-        </p>
-      </Card>
+      </div>
     </div>
   );
 };
