@@ -49,12 +49,12 @@ const Index = () => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-white">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-900 text-white">
+      <aside className="w-64 bg-black text-white">
         <div className="p-6">
           <h1 className="text-2xl font-bold">College Finance</h1>
-          <p className="text-sm text-gray-400 mt-1">Management System</p>
+          <p className="text-sm text-gray-300 mt-1">Management System</p>
         </div>
         <nav className="mt-6">
           {navigation.map((item) => {
@@ -66,7 +66,7 @@ const Index = () => {
                 onClick={() => setCurrentPage(item.id)}
                 className={`w-full flex items-center space-x-3 px-6 py-3 text-left transition-colors ${
                   isActive
-                    ? "bg-blue-600 text-white"
+                    ? "bg-gray-700 text-white"
                     : "text-gray-300 hover:bg-gray-800 hover:text-white"
                 }`}
               >

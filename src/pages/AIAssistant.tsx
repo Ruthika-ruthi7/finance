@@ -148,7 +148,7 @@ const AIAssistant = () => {
                 onKeyPress={handleKeyPress}
                 placeholder="Message Finance AI Assistant..."
                 disabled={isLoading}
-                className="pr-12 resize-none min-h-[44px]"
+                className="pr-12 resize-none min-h-[44px] bg-gray-100 border-gray-300 text-black placeholder:text-gray-500"
               />
               <Button
                 onClick={sendMessage}
